@@ -18,6 +18,7 @@
   .barBtn.off { background: #5a6a7a; color: #eaf4ff; }
   .barBtn.ghost { background: transparent; color: #b9d6ea; border: 1.5px solid #2c5a7c; }
   .barBtn:active { transform: translateY(1px); }
+  a.barBtn { text-decoration: none; display: inline-block; }
   #stage { flex: 1 1 auto; position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; background: #0a1626; }
   canvas { display: block; touch-action: none; background: #10140e; }
   #aboutWrap { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; background: rgba(4, 12, 22, 0.72); padding: 14px; box-sizing: border-box; }
@@ -32,8 +33,13 @@
   #aboutPanel a { color: #7fe8ff; }
   #aboutClose { display: block; width: 100%; margin-top: 18px; font-size: 15px; font-weight: 800; color: #08222e; background: #ffd36a; border: none; border-radius: 10px; padding: 12px; cursor: pointer; font-family: inherit; }
   @media (max-width: 560px) {
-    #topbar .row2 { flex-wrap: wrap; }
-    #topbar .hint { flex: 1 1 100%; }
+    #topbar { padding: 6px 8px; }
+    #topbar .row1 { flex-wrap: nowrap; align-items: center; gap: 6px; }
+    #topbar h1 { font-size: 15px; white-space: nowrap; }
+    #topbar .badge { font-size: 10px; padding: 1px 6px; white-space: nowrap; }
+    #topbar .row2 { flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .barBtn { font-size: 11.5px; padding: 7px 6px; border-radius: 8px; white-space: nowrap; }
+    #topbar .hint { flex: 1 1 100%; font-size: 11px; line-height: 1.35; }
   }
 </style>
 </head>
@@ -43,7 +49,8 @@
   <div class="row2">
     <button id="soundBtn" class="barBtn" type="button" aria-pressed="true">♪ サウンド：ON</button>
     <button id="aboutBtn" class="barBtn ghost" type="button">制作裏話</button>
-    <div class="hint">ドラッグで移動・武器は自動攻撃。ジェムを集めてレベルアップ！150秒でオオダコ出現。<br>強化カードはタップで効果を確認、もう一度タップで決定。最初のタップでBGMが流れます。</div>
+    <a class="barBtn ghost" href="https://yutabloggerhitode.github.io/hitode-game-center/">← ゲームセンターに戻る</a>
+    <div class="hint">ドラッグ移動・自動攻撃、ジェムでレベルアップ。150秒でオオダコ出現！カードはタップで確認→もう一度で決定。</div>
   </div>
 </div>
 <div id="stage"><canvas id="game" width="640" height="360"></canvas></div>
